@@ -11,6 +11,7 @@ import {
   FormControl,
   FormErrorMessage,
 } from "@chakra-ui/react";
+import { Link as RouterLink } from "react-router-dom";
 import { MoonIcon, SunIcon } from "@chakra-ui/icons";
 import { signIn } from "./api";
 
@@ -46,8 +47,8 @@ const NavBar = () => {
     <Flex alignItems="center" p={4} bg="blue.700" color="white" fontFamily="sans-serif">
       <Box fontSize="xl" fontWeight="bold">FocusHacker</Box>
       <Box ml={4}>
-        <Link to="/Analysis" mr={4}>Analysis</Link>
-        <Link href="#">About</Link>
+        <Link as={RouterLink} to="/" mr={4}>Diary</Link>
+        <Link as={RouterLink} to="/analysis">Analysis</Link>
       </Box>
       <Spacer />
 

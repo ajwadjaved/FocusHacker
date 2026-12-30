@@ -105,10 +105,6 @@ const DialogBox = ({ onStartClick }) => {
       setMinutes((prevMinutes) => prevMinutes + 1);
       setSeconds(0);
     }
-    if (minutes === 60) {
-      setMinutes(0);
-      setSeconds(0);
-    }
   }, [minutes, seconds]);
 
   const timerText = isTimerRunning

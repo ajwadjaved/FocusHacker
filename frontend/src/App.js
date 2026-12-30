@@ -10,7 +10,6 @@ import { saveEntry, getWorkDiary } from './api';
 
 const App = () => {
   const [completedEntries, setCompletedEntries] = useState([]);
-  const [setTotalTime] = useState('');
   // const [selectedEntry, setSelectedEntry] = useState(null);
 
   useEffect(() => {
@@ -39,9 +38,9 @@ const App = () => {
         ...prevEntries,
         { entry: inputValue, time: totalTime, tag: tagValue },
       ]);
-      setTotalTime(totalTime);
-      console.log(entry)
       await saveEntry(entry);
+      // Reload so the new row has its id (needed to edit it) and its timestamp.
+      await fetchWorkDiaryEntries();
     } catch (error) {
       console.error('Error saving entry:', error);
     }
@@ -51,12 +50,12 @@ const App = () => {
     <Router>
     <NavBar />
       <DialogBox onStartClick={handleStartClick} />
-      <CompletedEntries
-        entries={completedEntries}
-        fetchWorkDiaryEntries={fetchWorkDiaryEntries}
-      />
       <Routes>
-      <Route path="/Analysis" component={Analysis} />
+        <Route
+          path="/"
+          element={<CompletedEntries entries={completedEntries} fetchWorkDiaryEntries={fetchWorkDiaryEntries} />}
+        />
+        <Route path="/analysis" element={<Analysis entries={completedEntries} />} />
       </Routes>
     <Footer />
     </Router>
