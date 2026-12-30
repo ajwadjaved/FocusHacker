@@ -1,9 +1,10 @@
 import React from 'react';
 import { Box, Flex, Heading, Text, SimpleGrid } from '@chakra-ui/react';
+import { motion } from 'framer-motion';
 import { analyse, formatDuration } from './stats';
 
 const Panel = ({ title, children }) => (
-  <Box bg="white" borderRadius="2xl" p={6} mt={4}>
+  <Box bg="surface" borderRadius="2xl" p={6} mt={4} as={motion.div} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
     <Heading as="h2" size="md" mb={5}>{title}</Heading>
     {children}
   </Box>
@@ -17,7 +18,14 @@ const Week = ({ days }) => {
         <Box key={day.label} flex="1" textAlign="center">
           <Text fontSize="xs" color="mist.600" h="18px">{day.seconds ? formatDuration(day.seconds) : ''}</Text>
           <Flex h="130px" align="flex-end" bg="mist.50" borderRadius="lg" overflow="hidden">
-            <Box w="100%" bg="berry.500" h={`${max ? (day.seconds / max) * 100 : 0}%`} />
+            <Box
+              as={motion.div}
+              w="100%"
+              bg="berry.500"
+              initial={{ height: 0 }}
+              animate={{ height: `${max ? (day.seconds / max) * 100 : 0}%` }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+            />
           </Flex>
           <Text fontSize="sm" mt={2}>{day.label}</Text>
         </Box>
@@ -66,7 +74,14 @@ const Analysis = ({ entries }) => {
               <Text color="mist.600">{formatDuration(seconds)}</Text>
             </Flex>
             <Box h="8px" bg="mist.50" borderRadius="full">
-              <Box h="100%" w={`${stats.total ? (seconds / stats.total) * 100 : 0}%`} bg="berry.500" borderRadius="full" />
+              <Box
+                as={motion.div}
+                h="100%"
+                bg="berry.500"
+                borderRadius="full"
+                initial={{ width: 0 }}
+                animate={{ width: `${stats.total ? (seconds / stats.total) * 100 : 0}%` }}
+              />
             </Box>
           </Box>
         ))}

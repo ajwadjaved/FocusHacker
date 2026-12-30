@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Flex, Input, Button, Text } from '@chakra-ui/react';
 
+import { motion } from 'framer-motion';
+
+const pop = { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.3 } };
+
 const clock = (total) =>
   `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 
@@ -66,7 +70,7 @@ const Timer = ({ onFinish }) => {
 
   if (active) {
     return (
-      <Box bg="plum.800" color="white" borderRadius="3xl" px={{ base: 6, md: 10 }} py={10} textAlign="center">
+      <Box as={motion.div} {...pop} key="running" bg="stage" color="white" borderRadius="3xl" px={{ base: 6, md: 10 }} py={10} textAlign="center">
         <Text color="berry.200" fontWeight={600}>{running ? 'Focusing on' : 'Paused'}</Text>
         <Text fontSize="xl" mt={1}>{task}</Text>
         <Text
@@ -101,7 +105,7 @@ const Timer = ({ onFinish }) => {
   }
 
   return (
-    <Box as="form" onSubmit={start} bg="white" borderRadius="3xl" px={{ base: 6, md: 10 }} py={10}>
+    <Box as={motion.form} {...pop} key="idle" onSubmit={start} bg="surface" borderRadius="3xl" px={{ base: 6, md: 10 }} py={10}>
       <Input
         {...field}
         aria-label="Task"

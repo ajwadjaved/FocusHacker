@@ -63,6 +63,14 @@ export const updateEntry = async (entryId, updatedEntry) => {
   }
 };
 
+export const deleteEntry = async (entryId) => {
+  if (LOCAL) {
+    writeLocal(readLocal().filter((e) => e.id !== entryId));
+    return;
+  }
+  await axios.delete(`${BASE_URL}/api/save-entry/${entryId}/`);
+};
+
 // Function to make a POST request to sign in with the provided email
 export const signIn = async (email) => {
   try {

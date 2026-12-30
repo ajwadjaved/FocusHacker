@@ -42,6 +42,10 @@ class SaveEntry(APIView):
 
 
 class UpdateEntry(APIView):
+    def delete(self, request, entry_id, format=None):
+        get_object_or_404(Entry, id=entry_id).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     def put(self, request, entry_id, format=None):
         entry = get_object_or_404(Entry, id=entry_id)
         serializer = EntrySerializer(entry, data=request.data)
