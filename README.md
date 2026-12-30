@@ -4,7 +4,13 @@
 
 React and Chakra UI on the front, Django REST framework behind it.
 
-![Work diary](images/screenshot2.png)
+![Work diary](images/diary.png)
+
+| Focus mode | Analysis |
+| --- | --- |
+| ![Running timer](images/timer.png) | ![Analysis page](images/analysis.png) |
+
+<sub>Screenshots use sample data.</sub>
 
 ## Features
 
@@ -33,4 +39,4 @@ npm start
 
 Then open http://localhost:3000.
 
-This is a local, single-user project. Sign-in is unfinished, and the API has no authentication, so do not deploy it as it is.
+This is a local, single-user project. The API has no authentication, so do not deploy it as it is.

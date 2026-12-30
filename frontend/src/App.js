@@ -1,63 +1,50 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'; // Import Router, Switch, and Route
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Box, Container } from '@chakra-ui/react';
 import NavBar from './Navbar';
-import DialogBox from './DialogBox';
+import Timer from './Timer';
 import CompletedEntries from './CompletedEntries';
-import Analysis from './Analysis'; // Import your analysis page component
-import Footer from './Footer';
+import Analysis from './Analysis';
 import { saveEntry, getWorkDiary } from './api';
 
-
 const App = () => {
-  const [completedEntries, setCompletedEntries] = useState([]);
-  // const [selectedEntry, setSelectedEntry] = useState(null);
+  const [entries, setEntries] = useState([]);
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchWorkDiaryEntries();
-  }, []);
-
-  const fetchWorkDiaryEntries = async () => {
+  const loadEntries = async () => {
     try {
-      const entries = await getWorkDiary();
-      setCompletedEntries(entries);
-    } catch (error) {
-      console.error('Error retrieving work diary entries:', error);
+      setEntries(await getWorkDiary());
+      setError('');
+    } catch {
+      setError('Could not reach the diary. Start the Django server, then reload.');
     }
   };
-  
-  const handleStartClick = async (inputValue, totalTime, tagValue) => {
-    try {
-      const entry = {
-        entry: inputValue,
-        tag: tagValue,
-        description: 'No Description',
-        time_taken: totalTime,
-      };
 
-      setCompletedEntries((prevEntries) => [
-        ...prevEntries,
-        { entry: inputValue, time: totalTime, tag: tagValue },
-      ]);
-      await saveEntry(entry);
+  useEffect(() => {
+    loadEntries();
+  }, []);
+
+  const handleFinish = async (entry) => {
+    try {
+      await saveEntry({ description: 'No Description', ...entry });
       // Reload so the new row has its id (needed to edit it) and its timestamp.
-      await fetchWorkDiaryEntries();
-    } catch (error) {
-      console.error('Error saving entry:', error);
+      await loadEntries();
+    } catch {
+      setError(`"${entry.entry}" was not saved. Check that the Django server is running.`);
     }
   };
 
   return (
     <Router>
-    <NavBar />
-      <DialogBox onStartClick={handleStartClick} />
-      <Routes>
-        <Route
-          path="/"
-          element={<CompletedEntries entries={completedEntries} fetchWorkDiaryEntries={fetchWorkDiaryEntries} />}
-        />
-        <Route path="/analysis" element={<Analysis entries={completedEntries} />} />
-      </Routes>
-    <Footer />
+      <Container maxW="760px" px={5} pb={16}>
+        <NavBar />
+        <Timer onFinish={handleFinish} />
+        {error && <Box role="alert" mt={4} color="berry.700">{error}</Box>}
+        <Routes>
+          <Route path="/" element={<CompletedEntries entries={entries} onSaved={loadEntries} />} />
+          <Route path="/analysis" element={<Analysis entries={entries} />} />
+        </Routes>
+      </Container>
     </Router>
   );
 };
