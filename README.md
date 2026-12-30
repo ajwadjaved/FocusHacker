@@ -1,6 +1,6 @@
 # FocusHacker
 
-**[Try it in your browser](https://ajwadjaved.github.io/FocusHacker/)**. The live demo has no server: your entries stay in your own browser.
+**[Try it in your browser](https://focushacker.ajwadjaved.com/)**. The live demo has no server: your entries stay in your own browser.
 
 **A focus timer that keeps a work diary and shows where your time went.**
 

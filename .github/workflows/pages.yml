@@ -25,7 +25,7 @@ jobs:
         working-directory: frontend
         env:
           CI: 'false'
-          PUBLIC_URL: /FocusHacker
+          PUBLIC_URL: /
           REACT_APP_STORAGE: local
       - uses: actions/upload-pages-artifact@v3
         with:
