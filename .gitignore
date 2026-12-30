@@ -23,3 +23,6 @@ yarn-debug.log*
 yarn-error.log*
 
 database_credentials.py
+*.sqlite3
+__pycache__/
+.env
