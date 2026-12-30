@@ -1,0 +1,34 @@
+name: Live demo
+on:
+  push:
+    branches: [master]
+    paths: ['frontend/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci && npm run build && cp build/index.html build/404.html
+        working-directory: frontend
+        env:
+          CI: 'false'
+          PUBLIC_URL: /FocusHacker
+          REACT_APP_STORAGE: local
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/build
+      - id: deploy
+        uses: actions/deploy-pages@v4

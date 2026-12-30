@@ -5,7 +5,7 @@ import NavBar from './Navbar';
 import Timer from './Timer';
 import CompletedEntries from './CompletedEntries';
 import Analysis from './Analysis';
-import { saveEntry, getWorkDiary } from './api';
+import { saveEntry, getWorkDiary, LOCAL } from './api';
 
 const App = () => {
   const [entries, setEntries] = useState([]);
@@ -16,7 +16,7 @@ const App = () => {
       setEntries(await getWorkDiary());
       setError('');
     } catch {
-      setError('Could not reach the diary. Start the Django server, then reload.');
+      setError(LOCAL ? 'Could not read your diary from this browser.' : 'Could not reach the diary. Start the Django server, then reload.');
     }
   };
 
@@ -30,15 +30,16 @@ const App = () => {
       // Reload so the new row has its id (needed to edit it) and its timestamp.
       await loadEntries();
     } catch {
-      setError(`"${entry.entry}" was not saved. Check that the Django server is running.`);
+      setError(`"${entry.entry}" was not saved. ${LOCAL ? 'This browser is blocking storage.' : 'Check that the Django server is running.'}`);
     }
   };
 
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL}>
       <Container maxW="760px" px={5} pb={16}>
         <NavBar />
         <Timer onFinish={handleFinish} />
+        {LOCAL && <Box mt={3} fontSize="sm" opacity={0.7}>Your entries stay in this browser only.</Box>}
         {error && <Box role="alert" mt={4} color="berry.700">{error}</Box>}
         <Routes>
           <Route path="/" element={<CompletedEntries entries={entries} onSaved={loadEntries} />} />
